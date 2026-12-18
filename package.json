@@ -1,0 +1,27 @@
+{
+  "name": "jarvis-desktop",
+  "version": "1.0.0",
+  "description": "Jarvis para PC",
+  "main": "main.js",
+  "author": "Jarvis",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.4.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.jarvis.desktop",
+    "productName": "Jarvis",
+    "directories": { "output": "dist-app", "buildResources": "build" },
+    "files": ["main.js", "preload.js", "icon.png"],
+    "extraResources": [
+      { "from": "web", "to": "web" },
+      { "from": "dist/jarvis-server", "to": "jarvis-server" }
+    ],
+    "win": { "target": "nsis", "icon": "build/icon.ico" },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "Jarvis-Setup.${ext}" }
+  }
+}

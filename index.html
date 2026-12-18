@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JARVIS</title><link rel="stylesheet" href="hud.css"></head>
+<body class="idle" data-v="jarvis">
+<nav id="side" aria-label="Menu"></nav>
+<main>
+  <header id="top"><b>J.A.R.V.I.S.</b><span id="lat" title="Tempo da última resposta e da voz"></span><span id="clock"></span><button id="vz" title="Voz do Jarvis"></button><button id="hide" title="Recolher para a pílula">Recolher</button><button id="wmax" class="wc" aria-label="Maximizar">&#9633;</button><button id="wx" class="wc" aria-label="Esconder na bandeja">&#10005;</button></header>
+  <section id="view"></section>
+  <div id="say" aria-live="polite"></div>
+  <footer id="dock">
+    <div id="chips"></div>
+    <form id="f" autocomplete="off">
+      <input id="q" placeholder="Fale com o Jarvis ou digite um comando" aria-label="Comando">
+      <button type="button" id="mic" class="tog" aria-pressed="false"></button>
+      <button id="go" aria-label="Enviar">&#8593;</button>
+    </form>
+  </footer>
+</main>
+<div id="pill" role="button" tabindex="0"><i></i><span>Jarvis</span></div>
+<script type="module" src="app.js"></script>
+</body></html>

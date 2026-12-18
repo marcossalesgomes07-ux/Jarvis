@@ -1,0 +1,42 @@
+JARVIS PARA PC (app Windows)
+
+O QUE É
+Janela própria do Jarvis (a mesma interface do navegador), com o servidor do Jarvis
+embutido: não precisa mais abrir terminal nem rodar "python jarvis.py".
+Fica na bandeja do Windows e pode virar uma pílula flutuante no topo da tela.
+
+COMO GERAR O INSTALADOR (igual ao app do celular, sem programar)
+1. Crie um repositório novo no GitHub e envie TODO o conteúdo desta pasta
+   (inclusive a pasta oculta .github).
+2. Na aba "Actions", o workflow "Gerar instalador do PC" roda sozinho
+   (ou clique em "Run workflow"). Leva uns 5 a 10 minutos.
+3. Quando terminar, baixe o artefato "Jarvis-PC-Instalador": dentro vem o Jarvis-Setup.exe.
+4. Instale. Como o instalador não é assinado, o Windows pode mostrar
+   "O Windows protegeu seu PC": clique em "Mais informações" > "Executar assim mesmo".
+5. Na primeira vez, permita o Jarvis no Firewall em "Redes privadas":
+   é isso que deixa o app do celular conectar no PC.
+
+COMO USAR
+- Senha da interface: a que você definiu no TOKEN (padrão: Ark7).
+- Chaves de API: Configurações > Chaves de API (ficam em %APPDATA%\Jarvis).
+- Atalho global: Ctrl+Alt+J recolhe/expande (funciona de qualquer programa).
+- Minimizar (ou o botão "Recolher") vira a pílula no topo da tela, sempre visível.
+  Clique na pílula para voltar.
+- O botão X só esconde na bandeja. Para sair de verdade: bandeja > "Sair do Jarvis".
+- Configurações > "Iniciar com o Windows" faz o Jarvis abrir junto com o PC.
+- O app do celular conecta no endereço deste PC (o IP aparece no terminal do jarvis.py
+  ou use o IP do seu PC na porta 5000).
+
+LIMITES
+- Neste app do PC não há entrada de voz (o motor de voz do navegador não funciona no Electron
+  e o PC não tem microfone). A fala do Jarvis (ElevenLabs ou voz do Windows) funciona.
+- Se já houver um "python jarvis.py" rodando na porta 5000, o app só se conecta a ele.
+
+PARA ATUALIZAR
+Os arquivos da interface estão em web/ e o servidor em server/jarvis.py.
+Troque-os e envie ao GitHub: o workflow gera um instalador novo.
+
+PARA TESTAR NO SEU PC SEM GERAR INSTALADOR (opcional)
+Instale Node.js e Python (com: pip install pyautogui psutil), então nesta pasta:
+   npm install
+   npm start
